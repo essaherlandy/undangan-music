@@ -1,23 +1,382 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <title>Autoplay Music</title>
-</head>
-<body style="background:black;color:white;display:flex;justify-content:center;align-items:center;height:100vh;">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<h1>Klik dimana aja 🎵</h1>
+<title>Wedding Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:#f7f3f1;
+  font-family:'Poppins',sans-serif;
+  color:#7b0000;
+  max-width:430px;
+  margin:auto;
+  overflow-x:hidden;
+}
+
+/* OPENING */
+
+.opening{
+  position:fixed;
+  inset:0;
+  background:#f7f3f1;
+  z-index:999;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  transition:1s;
+  padding:20px;
+}
+
+.opening.hide{
+  opacity:0;
+  visibility:hidden;
+}
+
+.opening h1{
+  font-family:'Patrick Hand',cursive;
+  font-size:70px;
+  line-height:1;
+}
+
+.opening img{
+  width:240px;
+  margin:25px 0;
+}
+
+.opening h2{
+  font-family:'Patrick Hand',cursive;
+  font-size:45px;
+}
+
+.opening p{
+  margin-top:10px;
+}
+
+.open-btn{
+  margin-top:30px;
+  background:#8b0000;
+  color:white;
+  border:none;
+  padding:16px 45px;
+  border-radius:50px;
+  font-size:18px;
+  cursor:pointer;
+}
+
+/* SECTION */
+
+section{
+  padding:60px 24px;
+  text-align:center;
+}
+
+.title{
+  font-family:'Patrick Hand',cursive;
+  font-size:55px;
+  line-height:1;
+  margin-bottom:20px;
+}
+
+.desc{
+  font-size:14px;
+  line-height:1.8;
+  color:#444;
+}
+
+.main-img{
+  width:100%;
+  border-radius:20px;
+  margin:30px 0;
+}
+
+.card{
+  background:white;
+  border-radius:20px;
+  padding:20px;
+  margin-top:25px;
+  box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+/* COUNTDOWN */
+
+.countdown{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-top:30px;
+}
+
+.box{
+  background:#8b0000;
+  color:white;
+  width:70px;
+  padding:15px;
+  border-radius:15px;
+}
+
+.box h2{
+  font-size:26px;
+}
+
+.box p{
+  font-size:12px;
+}
+
+.btn{
+  display:inline-block;
+  margin-top:25px;
+  background:#8b0000;
+  color:white;
+  padding:14px 35px;
+  border-radius:50px;
+  text-decoration:none;
+}
+
+/* MUSIC BUTTON */
+
+.music-btn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  width:55px;
+  height:55px;
+  border:none;
+  border-radius:50%;
+  background:#8b0000;
+  color:white;
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* FOOTER */
+
+footer{
+  padding:40px;
+  text-align:center;
+  color:#666;
+  font-size:14px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- OPENING -->
+
+<div class="opening" id="opening">
+
+<h1>
+SAVE <br>
+THE <br>
+DATE!
+</h1>
+
+<img src="https://ayu-nafil.my.canva.site/_assets/media/7795224ffd21b2ed7f0775741a1ab419.png">
+
+<h2>Ayu & Nafil</h2>
+
+<p>Kepada Yth.</p>
+<b>Tamu Undangan</b>
+
+<button class="open-btn" onclick="openInvitation()">
+Open Invitation
+</button>
+
+</div>
+
+<!-- AUDIO -->
 
 <audio id="music" loop>
-  <source src="edit.mp3" type="audio/mpeg">
+<source src="edit.mp3" type="audio/mpeg">
 </audio>
 
+<!-- SAVE DATE -->
+
+<section>
+
+<h1 class="title">
+SAVE <br>
+THE <br>
+DATE!
+</h1>
+
+<img class="main-img"
+src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=1200&auto=format&fit=crop">
+
+<p class="desc">
+Dengan penuh kebahagiaan kami mengundang
+anda untuk hadir di acara pernikahan kami.
+</p>
+
+</section>
+
+<!-- COUPLE -->
+
+<section>
+
+<h1 class="title">Bride & Groom</h1>
+
+<div class="card">
+
+<img class="main-img"
+src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1200&auto=format&fit=crop">
+
+<h2>Ayu Lestari</h2>
+<p>Putri dari Bpk. Lorem & Ibu Ipsum</p>
+
+<br><br>
+
+<h2>Nafil Maulana</h2>
+<p>Putra dari Bpk. Lorem & Ibu Ipsum</p>
+
+</div>
+
+</section>
+
+<!-- COUNTDOWN -->
+
+<section>
+
+<h1 class="title">Wedding Day</h1>
+
+<div class="countdown">
+
+<div class="box">
+<h2 id="days">00</h2>
+<p>Hari</p>
+</div>
+
+<div class="box">
+<h2 id="hours">00</h2>
+<p>Jam</p>
+</div>
+
+<div class="box">
+<h2 id="minutes">00</h2>
+<p>Menit</p>
+</div>
+
+<div class="box">
+<h2 id="seconds">00</h2>
+<p>Detik</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Akad Nikah</h2>
+
+<br>
+
+<p>
+Sabtu, 6 Juni 2026 <br>
+09:00 WIB
+</p>
+
+<a href="#" class="btn">
+Lihat Lokasi
+</a>
+
+</div>
+
+</section>
+
+<!-- GIFT -->
+
+<section>
+
+<h1 class="title">Wedding Gift</h1>
+
+<div class="card">
+
+<h3>BCA</h3>
+<p>1234567890</p>
+
+<br><br>
+
+<h3>Mandiri</h3>
+<p>0987654321</p>
+
+</div>
+
+</section>
+
+<footer>
+Made with ❤️ Ayu & Nafil
+</footer>
+
+<!-- MUSIC BUTTON -->
+
+<button class="music-btn" onclick="toggleMusic()">
+🎵
+</button>
+
 <script>
+
+/* OPEN INVITATION */
+
+function openInvitation(){
+
+document.getElementById("opening").classList.add("hide");
+
+document.getElementById("music").play();
+
+}
+
+/* MUSIC */
+
+function toggleMusic(){
+
 const music = document.getElementById("music");
 
-document.body.addEventListener("click", () => {
+if(music.paused){
   music.play();
-}, { once: true });
+}else{
+  music.pause();
+}
+
+}
+
+/* COUNTDOWN */
+
+const targetDate = new Date("June 6, 2026 09:00:00").getTime();
+
+setInterval(() => {
+
+const now = new Date().getTime();
+
+const distance = targetDate - now;
+
+const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+
+const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+document.getElementById("days").innerHTML = days;
+document.getElementById("hours").innerHTML = hours;
+document.getElementById("minutes").innerHTML = minutes;
+document.getElementById("seconds").innerHTML = seconds;
+
+}, 1000);
+
 </script>
 
 </body>
