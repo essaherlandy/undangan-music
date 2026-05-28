@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Autoplay Music</title>
+</head>
+<body style="background:black;color:white;display:flex;justify-content:center;align-items:center;height:100vh;">
+
+<h1>Klik dimana aja 🎵</h1>
+
+<audio id="music" loop>
+  <source src="edit.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("music");
+
+document.body.addEventListener("click", () => {
+  music.play();
+}, { once: true });
+</script>
+
+</body>
+</html>
