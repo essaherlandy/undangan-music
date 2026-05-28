@@ -1,46 +1,24 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8">
   <title>Autoplay Music</title>
-
-  <style>
-    body {
-      margin: 0;
-      background: black;
-      overflow: hidden;
-    }
-
-    iframe {
-      width: 0;
-      height: 0;
-      border: 0;
-      position: absolute;
-    }
-
-    .text {
-      color: white;
-      font-family: Arial, sans-serif;
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      font-size: 24px;
-    }
-  </style>
 </head>
-<body>
+<body style="background:black;color:white;display:flex;justify-content:center;align-items:center;height:100vh;">
 
-<div class="text">
-  Music Auto Play 🎵
-</div>
+<h1>Klik dimana aja 🎵</h1>
 
-<iframe
-  src="https://www.youtube.com/embed/Yd92NRPzs70?autoplay=1&loop=1&playlist=Yd92NRPzs70"
-  allow="autoplay"
-  allowfullscreen>
-</iframe>
+<audio id="music" loop>
+  <source src="edit.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("music");
+
+document.body.addEventListener("click", () => {
+  music.play();
+}, { once: true });
+</script>
 
 </body>
 </html>
